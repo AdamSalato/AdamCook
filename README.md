@@ -15,6 +15,7 @@ Meine Sammlung an Kochrezepten, Grundtechniken und Saucen.
 - [Pizza](categories/Pizza.md)
 - [Pasta](categories/Pasta.md)
 - [Fleisch und BBQ](categories/Fleisch-und-BBQ.md)
+- [Linsen](categories/Linsen.md)
 - [Suppen](categories/Suppen.md)
 - [Cocktails und Drinks](categories/Cocktails-und-Drinks.md)
 - [Backen](categories/Backen.md)
