@@ -1,0 +1,20 @@
+# Kanonische Liste der Kategorien in der Reihenfolge, in der sie im
+# Inhaltsverzeichnis der README erscheinen sollen.
+#
+# Neue Kategorien musst du hier NICHT von Hand eintragen: taucht in einem
+# Rezept eine "category", die hier noch fehlt, wird sie beim naechsten
+# Durchlauf automatisch ans Ende dieser Liste angehaengt. Du kannst die
+# Reihenfolge danach jederzeit per Hand anpassen.
+categories:
+  - Grundtechniken
+  - Grundsaucen
+  - Saucen und Fonds
+  - Vorspeisen
+  - Salate
+  - Pizza
+  - Pasta
+  - Fleisch und BBQ
+  - Suppen
+  - Cocktails und Drinks
+  - Backen
+  - Brot
