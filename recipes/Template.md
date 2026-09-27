@@ -75,7 +75,6 @@ cost: günstig
 ## Hinweise
 
 - 
-- 
 
 ## Varianten
 
