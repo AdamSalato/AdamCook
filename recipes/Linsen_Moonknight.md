@@ -1,11 +1,12 @@
 ---
-title: Rezeptname
+title: Linsen Moonknight
 
 tags:
   - schnell
   - günstig
+  - vegan
 
-category: Pizza
+category: Linsen
 cuisine: 
 
 time: 30
@@ -15,7 +16,7 @@ cost: günstig
 
 ---
 
-# Rezeptname
+# Linsen_Moonknight
 
 > Kurze Beschreibung des Gerichts.
 
@@ -26,51 +27,32 @@ cost: günstig
 
 ## Zutaten & Zubereitung
 
-<table>
-<thead>
-<tr>
-<th style="border: 1px solid #777; padding: 10px; background: #f0f0f0;">Zutat</th>
-<th style="border: 1px solid #777; padding: 10px; background: #f0f0f0;">Menge</th>
-<th style="border: 1px solid #777; padding: 10px; background: #f0f0f0;">Vorbereitung</th>
-<th style="border: 1px solid #777; padding: 10px; background: #f0f0f0;">①</th>
-<th style="border: 1px solid #777; padding: 10px; background: #f0f0f0;">②</th>
-<th style="border: 1px solid #777; padding: 10px; background: #f0f0f0;">③</th>
-</tr>
-</thead>
+- 1 große Zwiebel (gewürfelt)
+- 1-2 Möhre (geschält und gewürfelt)
+- 1 Jalapeño (fein gehackt, optional für Schärfe)
+- 200 g Champignons (oder mehr)
+- Gewürzmischung für Champignons
+  - 1 EL Chilipulver
+  - 2 TL Paprilapulver (smoked)
+  - 1 TL Kümmel 
+  - etwas Salz
+  - 1/2 TL Oregano
+  - 1/2 TL Thymian
+  - 1/2 TL Knoblauchpulver
+  - etwas schwarzer Pfeffer
+  - 1 EL Currypulver (optional)
+- Gewürzmischung für Soffritto:
+  - 1 TL Kümmel
+  - Salz
+  - etwas Zimt
+  - 1 EL Paprikapulver
+- 200 g rote Linsen
+- 200 g grüne Tellerlinsen
+- 1 l Gemüsebrühe
+- Essig oder Limettensaft (optional)
+- Grünkohl/Spinat (optional) + 
+- Koriander (zum Garnieren)
 
-<tbody>
-
-<tr>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">Zutat 1</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">200 g</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">vorbereiten</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;" rowspan="2">Schritt 1</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;" rowspan="3">Schritt 2</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;" rowspan="4">Schritt 3</td>
-</tr>
-
-<tr>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">Zutat 2</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">250 ml</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">vorbereiten</td>
-</tr>
-
-<tr>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">Zutat 3</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">2 Stück</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">vorbereiten</td>
-</tr>
-
-<tr>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">Zutat 4</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">nach Bedarf</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">vorbereiten</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">Weiterverarbeiten</td>
-<td style="border: 1px solid #999; padding: 10px; vertical-align: middle;">Fertigstellen</td>
-</tr>
-
-</tbody>
-</table>
 
 ## Hinweise
 
