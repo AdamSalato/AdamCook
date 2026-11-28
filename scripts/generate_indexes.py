@@ -5,12 +5,18 @@ Erzeugt die Kategorie-Übersichten (categories/*.md), die Übersicht
 Inhaltsverzeichnis in README.md - auf Basis der Frontmatter aller
 Rezepte in recipes/*.md.
 
+Optional (--json) wird zusaetzlich ein JSON-Index fuer die
+GitHub-Pages-Webseite geschrieben.
+
 Wird automatisch von .github/workflows/update-index.yml bei jedem Push
 ausgeführt, der recipes/** betrifft. Lokaler Aufruf:
 
     python scripts/generate_indexes.py
+    python scripts/generate_indexes.py --json _site/recipes.json
 """
 
+import argparse
+import json
 import re
 import sys
 import unicodedata
@@ -84,7 +90,9 @@ def parse_recipe(path: Path):
         print(f"WARNUNG: Keine 'category' in {path.name}, wird uebersprungen.")
         return None
 
+    body = text[match.end():]
     return {
+        "body": body,
         "file": path.name,
         "title": meta.get("title") or path.stem,
         "category": str(meta["category"]).strip(),
@@ -165,6 +173,49 @@ def write_all_recipes_file(recipes):
     path.write_text(content, encoding="utf-8")
 
 
+def search_text(body: str) -> str:
+    """Reduziert den Rezepttext auf Klartext fuer die Volltextsuche der Webseite."""
+    t = re.sub(r"<[^>]+>", " ", body)
+    t = re.sub(r"&[a-z]+;", " ", t)
+    t = re.sub(r"[#*>`|_\-]+", " ", t)
+    t = re.sub(r"\s+", " ", t).strip().lower()
+    return t[:5000]
+
+
+def description_of(body: str) -> str:
+    m = re.search(r"^>\s*(.+)$", body, re.MULTILINE)
+    if not m:
+        return ""
+    d = m.group(1).strip()
+    return "" if d == "Kurze Beschreibung des Gerichts." else d
+
+
+def write_json(path: Path, recipes, categories):
+    """Schreibt den Index fuer die GitHub-Pages-Seite (keine Datenbank noetig)."""
+    data = {
+        "categories": categories,
+        "recipes": [
+            {
+                "file": r["file"],
+                "title": str(r["title"]),
+                "category": r["category"],
+                "cuisine": "" if r["cuisine"] == "-" else str(r["cuisine"]),
+                "time": r["time"],
+                "servings": r["servings"],
+                "difficulty": "" if r["difficulty"] == "-" else str(r["difficulty"]),
+                "cost": "" if r["cost"] == "-" else str(r["cost"]),
+                "tags": [str(t) for t in r["tags"]],
+                "description": description_of(r["body"]),
+                "text": search_text(r["body"]),
+            }
+            for r in sorted(recipes, key=lambda r: str(r["title"]).lower())
+        ],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"JSON-Index geschrieben: {path}")
+
+
 def update_readme_toc(categories):
     if not README_FILE.exists():
         print("WARNUNG: README.md nicht gefunden, TOC wird nicht aktualisiert.")
@@ -186,6 +237,10 @@ def update_readme_toc(categories):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--json", help="zusaetzlich recipes.json fuer die Webseite schreiben (Pfad)")
+    args = parser.parse_args()
+
     recipes = collect_recipes()
 
     configured = load_config()
@@ -208,6 +263,9 @@ def main():
 
     write_all_recipes_file(recipes)
     update_readme_toc(category_slugs)
+
+    if args.json:
+        write_json(Path(args.json), recipes, configured)
 
     print(f"Fertig: {len(recipes)} Rezepte in {len(configured)} Kategorien verarbeitet.")
 

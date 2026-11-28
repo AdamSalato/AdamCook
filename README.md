@@ -2,6 +2,8 @@
 
 Meine Sammlung an Kochrezepten, Grundtechniken und Saucen.
 
+🌐 **Webseite:** https://adamsalato.github.io/AdamCook/
+
 ## Inhaltsverzeichnis
 
 <!-- TOC:START -->
@@ -36,3 +38,17 @@ Eine GitHub Action ([`.github/workflows/update-index.yml`](.github/workflows/upd
 - das Inhaltsverzeichnis oben in dieser README
 
 Du musst nichts manuell nachpflegen.
+
+## Webseite (GitHub Pages)
+
+Die Seite in [`web/`](web/) zeigt alle Rezepte mit Suche und Kategorie-Filter. Eine Datenbank gibt es nicht: Die Action erzeugt beim Deploy eine `recipes.json` aus der Frontmatter, und die Seite liest die Markdown-Dateien direkt.
+
+**Rezept über die Seite anlegen** („+ Neues Rezept“). Dafür gibt es zwei Wege:
+
+- **Auf GitHub anlegen:** Öffnet den GitHub-Editor mit der fertigen Datei in `recipes/`. Dort nur noch „Commit changes“ klicken. Es braucht keinen Token.
+- **Direkt ins Repo speichern:** Committet die Datei per GitHub-API. Dafür einmalig einen Fine-grained Token hinterlegen (nur dieses Repo, *Contents: Read and write*). Der Token bleibt nur im Browser.
+
+Danach laufen Index-Update und Deploy automatisch, und das Rezept ist nach ca. 1–2 Minuten online.
+
+**Einmalige Einrichtung:** Repo → Settings → Pages → *Source: GitHub Actions*.
+

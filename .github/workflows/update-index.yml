@@ -1,4 +1,4 @@
-name: Rezept-Index aktualisieren
+name: Rezept-Index aktualisieren & Seite veröffentlichen
 
 on:
   push:
@@ -7,13 +7,21 @@ on:
       - "recipes/**"
       - "config/categories.yml"
       - "scripts/generate_indexes.py"
+      - "web/**"
+      - ".github/workflows/update-index.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: rezepte
+  cancel-in-progress: false
 
 jobs:
-  update-index:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Repo auschecken
@@ -29,8 +37,8 @@ jobs:
       - name: Abhängigkeiten installieren
         run: pip install pyyaml
 
-      - name: Indexe generieren
-        run: python scripts/generate_indexes.py
+      - name: Indexe generieren (Markdown + recipes.json)
+        run: python scripts/generate_indexes.py --json _site/recipes.json
 
       - name: Änderungen committen und pushen
         run: |
@@ -41,5 +49,29 @@ jobs:
             echo "Keine Änderungen am Index."
           else
             git commit -m "chore: Rezept-Index automatisch aktualisiert"
+            git pull --rebase
             git push
           fi
+
+      - name: Webseite zusammenstellen
+        run: |
+          cp -r web/. _site/
+          mkdir -p _site/recipes
+          cp recipes/*.md _site/recipes/
+          touch _site/.nojekyll
+
+      - name: Seite hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4

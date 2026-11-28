@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdamCook</title>
+  <meta name="description" content="Adams Rezeptsammlung">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#/">🍳 AdamCook</a>
+      <nav>
+        <a href="#/" data-nav="home">Rezepte</a>
+        <a href="#/neu" class="btn btn-small" data-nav="neu">+ Neues Rezept</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="wrap" aria-live="polite">
+    <p class="muted">Lade Rezepte …</p>
+  </main>
+
+  <footer class="wrap foot muted">
+    Rezepte liegen als Markdown im Repo · <a id="repo-link" href="#">GitHub</a>
+  </footer>
+</body>
+</html>
